@@ -1,4 +1,5 @@
 import pandas as pd
+import numpy as np 
 
 #--------------------------------------------------
 # Filtering by type
@@ -58,5 +59,25 @@ def cast_columns_type (fica):
             'DESCRIPCION_CV' : 'string'
         }
     )
+
+    return df_temp
+
+def get_quantity_by_type(fica):
+
+    condiciones = [
+        (fica['INDICA_TV'] == 'RV') | 
+        (fica['INDICA_TV'] == 'AM') & (fica['INDICA_CLASE'].isin(['DPL', 'DPC', 'EC'])),
+        (fica['INDICA_TV'] == 'RF') | 
+        (fica['INDICA_TV'] == 'AM') & (fica['INDICA_CLASE'].isin(['PDBC', 'PE'])),
+    ]
+
+    nominales = [
+        fica['TITULOS'],
+        fica['NOMINAL_DIV']
+    ]
+
+    df_temp = fica
+
+    df_temp['QUANTITY'] = np.select(condiciones, nominales, default=np.nan)
 
     return df_temp

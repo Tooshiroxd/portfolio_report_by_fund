@@ -2,7 +2,8 @@ from datasets.raw_fica import load_raw_fica
 from transformers.fica_transformers import (
     filter_by_balance_type,
     select_relevant_columns,
-    cast_columns_type
+    cast_columns_type,
+    get_quantity_by_type
 )
 
 def run_fica_pipeline(
@@ -44,5 +45,13 @@ def run_fica_pipeline(
 
     df_temp = cast_columns_type(
         fica = df_temp)
+
+#--------------------------------------------------
+# Get Quantity by Asset
+#--------------------------------------------------
+
+    df_temp = get_quantity_by_type(
+        fica= df_temp
+    )
 
     return df_temp
