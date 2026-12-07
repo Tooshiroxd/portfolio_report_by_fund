@@ -1,7 +1,8 @@
 from datasets.raw_fica import load_raw_fica
 from transformers.fica_transformers import (
     filter_by_balance_type,
-    select_relevant_columns
+    select_relevant_columns,
+    cast_columns_type
 )
 
 def run_fica_pipeline(
@@ -36,5 +37,12 @@ def run_fica_pipeline(
         fica=df_temp,
         type_balance=type_balance
     )
-    
+
+#--------------------------------------------------
+# Cast columns types
+#--------------------------------------------------
+
+    df_temp = cast_columns_type(
+        fica = df_temp)
+
     return df_temp

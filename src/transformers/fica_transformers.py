@@ -1,3 +1,5 @@
+import pandas as pd
+
 #--------------------------------------------------
 # Filtering by type
 #--------------------------------------------------
@@ -30,3 +32,31 @@ def select_relevant_columns(raw_fica):
     ]]
 
     return raw_fica
+
+#--------------------------------------------------
+# Cast columns types
+#--------------------------------------------------
+
+def cast_columns_type (fica):
+
+    df_temp = fica
+
+    df_temp['FEC_VALORACION'] = pd.to_datetime(df_temp['FEC_VALORACION'])
+
+    df_temp = df_temp.astype(
+        {
+            'CARTERA_CODIGO' : 'Int64',
+            'INSTRUMENTO_CODIGO' : 'Int64',
+            'INSTRUMENTO_ALIAS' : 'string',
+            'INSTRUMENTO_CODIGO_ISIN' : 'string',
+            'TITULOS' : 'float64',
+            'NOMINAL_DIV' : 'float64',
+            'TIPO_SALDO' : 'Int64',
+            'INDICA_TV' : 'string',
+            'INDICA_CV' : 'string',
+            'INDICA_CLASE' : 'string',
+            'DESCRIPCION_CV' : 'string'
+        }
+    )
+
+    return df_temp
