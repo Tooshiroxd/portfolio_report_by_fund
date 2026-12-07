@@ -12,3 +12,9 @@ venv/
 
 # Variables de entorno y secretos
 .env
+
+# Input and Output Data
+data/input/*
+data/output/*
+!data/input/.gitkeep
+!data/output/.gitkeep
