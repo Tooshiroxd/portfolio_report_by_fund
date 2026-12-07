@@ -1,9 +1,30 @@
 from datasets.raw_fica import load_raw_fica
+from transformers.fica_transformers import filter_by_balance_type
 
-def run_fica_pipeline():
+def run_fica_pipeline(
+        file_name: str ='Golf Holding FICA.xlsx',
+        type_balance: int = 1
+):
+
+#--------------------------------------------------
+# Load complete input data and transform to dataframe
+#--------------------------------------------------
 
     df_temp = load_raw_fica(
-        file_name='Golf Holding FICA.xlsx'
+        file_name=file_name
+    )
+
+#--------------------------------------------------
+# Apply FICA business transformations
+#--------------------------------------------------
+
+#--------------------------------------------------
+# Filtering by type
+#--------------------------------------------------
+
+    df_temp = filter_by_balance_type(
+        fica=df_temp,
+        type_balance=type_balance
     )
 
     return df_temp
