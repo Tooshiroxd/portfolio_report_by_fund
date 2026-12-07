@@ -81,3 +81,23 @@ def get_quantity_by_type(fica):
     df_temp['QUANTITY'] = np.select(condiciones, nominales, default=np.nan)
 
     return df_temp
+
+def rename_and_order_fica_columns(fica):
+
+    column_mapping = {
+        'FEC_VALORACION' : 'AS_DATE',
+        'CARTERA_CODIGO' : 'FUND_CODE',
+        'INSTRUMENTO_CODIGO' : 'ASSET_CODE',
+        'INSTRUMENTO_ALIAS' : 'NEMO',
+        'INSTRUMENTO_CODIGO_ISIN' : 'ISIN',
+        'QUANTITY' : 'QUANTITY',
+        'DESCRIPCION_CV' : 'DESCRIPTION_ASSET_TYPE'
+    }
+
+    df_temp = fica 
+
+    df_final = df_temp[list(column_mapping.keys())].copy()
+
+    df_final = df_final.rename(columns=column_mapping)
+
+    return df_final
