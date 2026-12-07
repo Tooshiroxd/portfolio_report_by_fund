@@ -20,9 +20,12 @@ def select_relevant_columns(raw_fica):
     raw_fica = raw_fica[[
         'FEC_VALORACION',
         'CARTERA_CODIGO',
+        'GESTORA_NOMBRE_RESUMIDO',
+        'CARTERA_NOMBRE_RESUMIDO',
         'INSTRUMENTO_CODIGO',
         'INSTRUMENTO_ALIAS',
         'INSTRUMENTO_CODIGO_ISIN',
+        'COTIZACION',
         'TITULOS',
         'NOMINAL_DIV',
         'TIPO_SALDO',
@@ -47,9 +50,12 @@ def cast_columns_type (fica):
     df_temp = df_temp.astype(
         {
             'CARTERA_CODIGO' : 'Int64',
+            'GESTORA_NOMBRE_RESUMIDO' : 'string',
+            'CARTERA_NOMBRE_RESUMIDO' : 'string',
             'INSTRUMENTO_CODIGO' : 'Int64',
             'INSTRUMENTO_ALIAS' : 'string',
             'INSTRUMENTO_CODIGO_ISIN' : 'string',
+            'COTIZACION' : 'float64',
             'TITULOS' : 'float64',
             'NOMINAL_DIV' : 'float64',
             'TIPO_SALDO' : 'Int64',
@@ -86,10 +92,13 @@ def rename_and_order_fica_columns(fica):
 
     column_mapping = {
         'FEC_VALORACION' : 'AS_DATE',
+        'GESTORA_NOMBRE_RESUMIDO' : 'AGF',
+        'CARTERA_NOMBRE_RESUMIDO' : 'FUND',
         'CARTERA_CODIGO' : 'FUND_CODE',
         'INSTRUMENTO_CODIGO' : 'ASSET_CODE',
         'INSTRUMENTO_ALIAS' : 'NEMO',
         'INSTRUMENTO_CODIGO_ISIN' : 'ISIN',
+        'COTIZACION' : 'PRICE',
         'QUANTITY' : 'QUANTITY',
         'DESCRIPCION_CV' : 'DESCRIPTION_ASSET_TYPE'
     }
