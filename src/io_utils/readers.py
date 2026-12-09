@@ -1,11 +1,11 @@
 import os
 import pandas as pd
-from config.paths import INPUT_PATH
+from config.paths import INPUT_FOLDER
 from utils.helpers import normalize_headers
 
 def read_excel_file(file_name, normalize= True, **kwargs):
 
-    file_path = os.path.join(INPUT_PATH, file_name)
+    file_path = os.path.join(INPUT_FOLDER, file_name)
 
     try:
 
