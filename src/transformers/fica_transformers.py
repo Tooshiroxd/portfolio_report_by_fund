@@ -93,8 +93,8 @@ def rename_and_order_fica_columns(fica):
     column_mapping = {
         'FEC_VALORACION' : 'AS_DATE',
         'GESTORA_NOMBRE_RESUMIDO' : 'AGF',
-        'CARTERA_NOMBRE_RESUMIDO' : 'FUND',
         'CARTERA_CODIGO' : 'FUND_CODE',
+        'CARTERA_NOMBRE_RESUMIDO' : 'FUND',
         'INSTRUMENTO_CODIGO' : 'ASSET_CODE',
         'INSTRUMENTO_ALIAS' : 'NEMO',
         'INSTRUMENTO_CODIGO_ISIN' : 'ISIN',
