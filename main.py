@@ -4,7 +4,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
-from services.fica_pipeline import run_fica_pipeline
+from src.services.fica_pipeline import run_fica_pipeline
+from src.io_utils.exports import export_to_excel
 
 def main():
     fica = run_fica_pipeline()
@@ -18,4 +19,10 @@ if __name__ == "__main__":
         lambda x: f"{x:,.4f}".replace(",", "X").replace(".", ",").replace("X", "."),
     )
     df = main()
+
+    export_to_excel(
+        df=df,
+        name='Reporte FICA.xlsx'
+    )
+
     print (df)
