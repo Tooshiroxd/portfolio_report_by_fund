@@ -1,3 +1,29 @@
+import pandas as pd 
+from openpyxl import Workbook
+from openpyxl.utils.dataframe import dataframe_to_rows
+from openpyxl.worksheet.worksheet import Worksheet
+
+def df_to_worksheet(
+        df: pd.DataFrame,
+        wb: Workbook | None = None,
+        sheet_name: str = 'Sheet1'
+) -> Worksheet:
+
+    if wb is None:
+        wb = Workbook()
+        ws = wb.active
+        ws.title = sheet_name
+
+    else:
+        if sheet_name in wb.sheetnames:
+            del wb[sheet_name]
+        ws = wb.create_sheet(title=sheet_name)
+                             
+    for row in dataframe_to_rows(df, index= False, header= True):
+        ws.append(row)
+
+    return ws
+
 from openpyxl import load_workbook
 from openpyxl.utils import get_column_letter
 from openpyxl.styles import (
