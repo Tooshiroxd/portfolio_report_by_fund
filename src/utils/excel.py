@@ -24,6 +24,21 @@ def df_to_worksheet(
 
     return ws
 
+def format_by_column_type(
+        ws: Worksheet,
+        column_formats: dict[str, str],        
+) -> Worksheet:
+    
+    for col in ws.iter_cols():
+        header = str(col[0].value)
+
+        if header in column_formats:
+            excel_format = column_formats[header]
+            for cell in col[1:]:
+                cell.number_format = excel_format
+
+    return ws
+
 from openpyxl import load_workbook
 from openpyxl.utils import get_column_letter
 from openpyxl.styles import (
