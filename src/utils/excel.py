@@ -1,7 +1,12 @@
 import pandas as pd 
 from openpyxl import Workbook
+from openpyxl.utils import get_column_letter
 from openpyxl.utils.dataframe import dataframe_to_rows
 from openpyxl.worksheet.worksheet import Worksheet
+from openpyxl.worksheet.table import (
+    Table,
+    TableStyleInfo
+)
 
 def df_to_worksheet(
         df: pd.DataFrame,
@@ -36,6 +41,84 @@ def format_by_column_type(
             excel_format = column_formats[header]
             for cell in col[1:]:
                 cell.number_format = excel_format
+
+    return ws
+
+def apply_table_format(
+        ws: Worksheet,
+        table_name: str,
+        style_name: str = 'TableStyleLight1'
+) -> Worksheet:
+
+    new_table = Table(
+        displayName=table_name,
+        ref= f'A1:{get_column_letter(ws.max_column)}{ws.max_row}'
+    )
+
+    style = TableStyleInfo(
+        name=style_name,
+        showFirstColumn=False,
+        showLastColumn=False,
+        showRowStripes=False,
+        showColumnStripes=False
+    )
+
+    new_table.tableStyleInfo = style
+    ws.add_table(new_table)
+
+    return ws
+
+def style_header(
+        ws: Worksheet,
+        fill_color: str,
+        font_color: str,
+) -> Worksheet:
+
+    header_fill = PatternFill(
+        fill_type='solid', 
+        fgColor= fill_color
+        )
+    header_font = Font(
+        color= font_color,
+        bold= True
+    )
+
+    for col in range (1, ws.max_column + 1):
+        cell = ws.cell(row=1, column= col)
+        cell.fill = header_fill
+        cell.font = header_font
+
+    return ws
+
+def adjusted_cols_width(
+        ws: Worksheet,
+        max_width: int = 50,
+        padding: int = 4
+) -> Worksheet:
+
+    for column in ws.columns:
+
+        max_lenght = 0
+        column_letter = get_column_letter(column[0].column)
+
+        for cell in column:
+
+            try:
+                max_lenght = max(max_lenght, len(str(cell.value)))
+            except:
+                pass
+
+        adjusted_cols_width = min(max_lenght + padding, max_width)
+        ws.column_dimensions[column_letter].width = adjusted_cols_width
+
+    return ws 
+
+def freeze_panes(
+    ws: Worksheet,
+    cell: str,
+) -> Worksheet:
+    
+    ws.freeze_panes = cell
 
     return ws
 
