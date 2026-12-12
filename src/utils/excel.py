@@ -13,11 +13,18 @@ from openpyxl.worksheet.table import (
     TableStyleInfo
 )
 
+from src.utils.helpers import (
+    _sanitize_sheet_name,
+    _sanitize_table_name
+)
+
 def df_to_worksheet(
         df: pd.DataFrame,
         wb: Workbook | None = None,
         sheet_name: str = 'Sheet1'
 ) -> Worksheet:
+
+    sheet_name = _sanitize_sheet_name(sheet_name)
 
     if wb is None:
         wb = Workbook()
@@ -58,8 +65,10 @@ def apply_table_format(
     if ws.max_row < 2:
         return ws
 
+    safe_table_name = _sanitize_table_name(table_name)
+
     new_table = Table(
-        displayName=table_name,
+        displayName=safe_table_name,
         ref= f'A1:{get_column_letter(ws.max_column)}{ws.max_row}'
     )
 
@@ -100,8 +109,9 @@ def style_header(
 
 def adjusted_cols_width(
         ws: Worksheet,
+        min_width: int = 12,
         max_width: int = 50,
-        padding: int = 4
+        padding: int = 6
 ) -> Worksheet:
 
     for column in ws.columns:
@@ -113,8 +123,8 @@ def adjusted_cols_width(
                 if cell.value is not None:
                     max_lenght = max(max_lenght, len(str(cell.value)))
 
-        adjusted_cols_width = min(max_lenght + padding, max_width)
-        ws.column_dimensions[column_letter].width = adjusted_cols_width
+        width = max(min_width, min(max_lenght + padding, max_width))
+        ws.column_dimensions[column_letter].width = width
 
     return ws 
 
