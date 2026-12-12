@@ -1,7 +1,12 @@
 import pandas as pd 
+
 from openpyxl import Workbook
 from openpyxl.utils import get_column_letter
 from openpyxl.utils.dataframe import dataframe_to_rows
+from openpyxl.styles import(
+    Font,
+    PatternFill
+)
 from openpyxl.worksheet.worksheet import Worksheet
 from openpyxl.worksheet.table import (
     Table,
@@ -50,6 +55,9 @@ def apply_table_format(
         style_name: str = 'TableStyleLight1'
 ) -> Worksheet:
 
+    if ws.max_row < 2:
+        return ws
+
     new_table = Table(
         displayName=table_name,
         ref= f'A1:{get_column_letter(ws.max_column)}{ws.max_row}'
@@ -70,18 +78,18 @@ def apply_table_format(
 
 def style_header(
         ws: Worksheet,
-        fill_color: str,
-        font_color: str,
+        fill_color: str | None = None,
+        font_color: str | None = None,
 ) -> Worksheet:
 
     header_fill = PatternFill(
         fill_type='solid', 
         fgColor= fill_color
-        )
+        ) if fill_color else None
     header_font = Font(
         color= font_color,
         bold= True
-    )
+    ) if font_color else Font(bold=True)
 
     for col in range (1, ws.max_column + 1):
         cell = ws.cell(row=1, column= col)
@@ -102,11 +110,8 @@ def adjusted_cols_width(
         column_letter = get_column_letter(column[0].column)
 
         for cell in column:
-
-            try:
-                max_lenght = max(max_lenght, len(str(cell.value)))
-            except:
-                pass
+                if cell.value is not None:
+                    max_lenght = max(max_lenght, len(str(cell.value)))
 
         adjusted_cols_width = min(max_lenght + padding, max_width)
         ws.column_dimensions[column_letter].width = adjusted_cols_width
@@ -119,6 +124,51 @@ def freeze_panes(
 ) -> Worksheet:
     
     ws.freeze_panes = cell
+
+    return ws
+
+def format_worksheet(
+    ws: Worksheet,
+    column_formats: dict[str, str] | None = None,
+    table_name: str | None = None,
+    header_fill_color: str | None = None,
+    header_font_color: str | None = None,
+    autofit_cols: bool = False,
+    max_col_width: int = 50,
+    col_padding: int = 4,
+    freeze_cell: str | None = None,
+) -> Worksheet:
+    
+    if column_formats:
+        ws = format_by_column_type(
+            ws=ws, 
+            column_formats=column_formats
+            )
+
+    if table_name:
+        ws = apply_table_format(
+            ws=ws, 
+            table_name=table_name
+            )
+
+    if header_fill_color or header_font_color:
+        ws = style_header(
+            ws=ws,
+            fill_color=header_fill_color,
+            font_color=header_font_color,
+        )
+
+    if autofit_cols:
+        ws = adjusted_cols_width(
+            ws=ws,
+            max_width=max_col_width,
+            padding=col_padding,
+        )
+
+    if freeze_cell:
+        ws = freeze_panes(
+            ws=ws,
+            cell=freeze_cell)
 
     return ws
 
