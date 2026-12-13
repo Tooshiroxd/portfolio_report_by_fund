@@ -1,42 +1,18 @@
 import sys
-import os
-import pandas as pd
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
-from config.paths import OUTPUT_FOLDER
-from src.services.fica_pipeline import run_fica_pipeline
-from src.io_utils.exports import export_to_excel
-from src.utils.excel import excel_format
+from src.services.fica_pipeline import generate_fica_report
 
 def main():
-    fica = run_fica_pipeline()
+    fica = generate_fica_report(
+        input_file='Golf Holding FICA.xlsx',
+        output_file='Reporte FICA.xlsx',
+        type_balance=1 
+    )
     return fica
 
 if __name__ == "__main__":
-    pd.set_option("display.max_columns", None)
-    pd.set_option("display.width", 1000)
-    pd.set_option(
-        "display.float_format",
-        lambda x: f"{x:,.4f}".replace(",", "X").replace(".", ",").replace("X", "."),
-    )
-    df = main()
-
-    export_to_excel(
-        df=df,
-        name='Reporte FICA.xlsx'
-    )
-
-    excel_format(
-        raw_file= os.path.join(OUTPUT_FOLDER, 'Reporte FICA.xlsx'),
-        sheet_name= 'Sheet1',
-        cell= 'E2',
-        float_type_columns=[
-            'PRICE',
-            'QUANTITY'
-        ],
-        table_name='FICA'
-    )
-
-    print (df)
+    success = main()
+    print(f"Proceso finalizado. Éxito: {success}")
